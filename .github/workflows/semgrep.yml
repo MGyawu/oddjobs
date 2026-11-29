@@ -24,7 +24,7 @@ jobs:
         if: always()
         uses: MGyawu/Risk-Runner/action@main
         with:
-          server-url: ${{ secrets.RISK_RUNNER_URL }}
+          ingest-url: ${{ secrets.RISK_RUNNER_INGEST_URL }}
           token: ${{ secrets.RISK_RUNNER_TOKEN }}
           report: semgrep.sarif
           scan-type: sast

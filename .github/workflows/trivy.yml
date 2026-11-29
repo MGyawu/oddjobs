@@ -30,9 +30,10 @@ jobs:
             - name: Upload to Risk Runner
               uses: MGyawu/Risk-Runner/action@main
               with:
-                server-url: ${{ secrets.RISK_RUNNER_URL }}
+                ingest-url: ${{ secrets.RISK_RUNNER_INGEST_URL }}
                 token: ${{ secrets.RISK_RUNNER_TOKEN }}
                 report: trivy-backend.json
+                tool: trivy-backend
 
             - name: Scan Backend Image
               uses: aquasecurity/trivy-action@master
@@ -62,9 +63,10 @@ jobs:
             - name: Upload to Risk Runner
               uses: MGyawu/Risk-Runner/action@main
               with:
-                server-url: ${{ secrets.RISK_RUNNER_URL }}
+                ingest-url: ${{ secrets.RISK_RUNNER_INGEST_URL }}
                 token: ${{ secrets.RISK_RUNNER_TOKEN }}
                 report: trivy-frontend.json
+                tool: trivy-frontend
 
             - name: Scan frontend image
               uses: aquasecurity/trivy-action@master
